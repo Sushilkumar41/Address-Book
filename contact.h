@@ -1,0 +1,43 @@
+#ifndef CONTACT_H
+#define CONTACT_H
+
+#define MAX_CONTACTS 100
+
+#include<stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    int sr;
+    char name[50];
+    char phone[20];
+    char email[50];
+    char city[30];
+} Contact;
+
+typedef struct
+{
+    Contact contacts[100];
+    int contactCount;
+} AddressBook;
+
+void createContact(AddressBook *addressBook);
+void searchContact(AddressBook *addressBook);
+void editContact(AddressBook *addressBook);
+void deleteContact(AddressBook *addressBook);
+void listContacts(AddressBook *addressBook);
+void initialize(AddressBook *addressBook);
+void save_contact(AddressBook *addressBook);
+void load_contacts(AddressBook *addressBook);
+
+int validate_name(AddressBook *addressBook,char []);
+int validate_phone(AddressBook *addressBook,char []);
+void validate_mail(AddressBook *addressBook,char[]);
+int validate_city(AddressBook *addressBook,char []);
+
+void delete_contact(AddressBook *addressBook,int);
+void exist(AddressBook *addressBook,char[]);
+void edit_contact(AddressBook *addressBook, char[],int);
+
+
+#endif
